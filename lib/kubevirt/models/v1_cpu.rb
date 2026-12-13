@@ -16,7 +16,7 @@ require 'time'
 module Kubevirt
   # CPU allows specifying the CPU topology.
   class V1CPU
-    # Cores specifies the number of cores inside the vmi. Must be a value greater or equal 1.
+    # Cores specifies the number of cores inside the vmi. Defaults to 1 if omitted or set to 0.
     attr_accessor :cores
 
     # DedicatedCPUPlacement requests the scheduler to place the VirtualMachineInstance on a node with enough dedicated pCPUs and pin the vCPUs to it.
@@ -38,10 +38,10 @@ module Kubevirt
 
     attr_accessor :realtime
 
-    # Sockets specifies the number of sockets inside the vmi. Must be a value greater or equal 1.
+    # Sockets specifies the number of sockets inside the vmi. Defaults to 1 if omitted or set to 0. If cores, sockets and threads are all omitted or set to 0, sockets defaults to the CPU limit, if specified, or the CPU request, rounded up to the nearest integer.
     attr_accessor :sockets
 
-    # Threads specifies the number of threads inside the vmi. Must be a value greater or equal 1.
+    # Threads specifies the number of threads inside the vmi. Defaults to 1 if omitted or set to 0.
     attr_accessor :threads
 
     # Attribute mapping from ruby-style variable name to JSON key.

@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module Kubevirt
-  # PermittedHostDevices holds information about devices allowed for passthrough
+  # PermittedHostDevices holds information about devices allowed for passthrough.  virt-handler exposes each entry as a device plugin. An entry that does not set externalResourceProvider can be allocated only by virt-controller.
   class V1PermittedHostDevices
     attr_accessor :mediated_devices
 
